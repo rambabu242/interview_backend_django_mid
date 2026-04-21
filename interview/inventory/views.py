@@ -1,6 +1,8 @@
 from rest_framework.response import Response
 from rest_framework.request import Request
 from rest_framework.views import APIView
+from django.utils.dateparse import parse_date
+
 
 from interview.inventory.models import (
     Inventory,
@@ -36,9 +38,24 @@ class InventoryListCreateView(APIView):
 
         return Response(serializer.data, status=201)
 
-    def get(self, request: Request, *args, **kwargs) -> Response:
-        serializer = self.serializer_class(self.get_queryset(), many=True)
+    # def get(self, request: Request, *args, **kwargs) -> Response:
+    #     serializer = self.serializer_class(self.get_queryset(), many=True)
 
+    #     return Response(serializer.data, status=200)
+
+    def get(self, request: Request, *args, **kwargs) -> Response:
+        date_str = request.query_params.get("date")
+
+        queryset = self.get_queryset()
+
+        if date_str:
+            parsed_date = parse_date(date_str)
+            if not parsed_date:
+                return Response({"error": "Invalid date format"}, status=400)
+
+            queryset = queryset.filter(created_at__gt=parsed_date)
+
+        serializer = self.serializer_class(queryset, many=True)
         return Response(serializer.data, status=200)
 
     def get_queryset(self):
