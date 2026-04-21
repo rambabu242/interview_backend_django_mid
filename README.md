@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## Instructions
 For this project, you will complete the following coding challenges. Each challenge is a standalone problem and should function independently of the other challenges. When adding code to this repository, assume this is a production codebase: use best practices and style accordingly. Clone this repository then push it to your github **(DO NOT FORK)** and send us a link to the project. Create a unique branch for each problem you are solving. The branches should use the title of the challenge named with the following convention: "challenge-#-name" (eg "challenge-1-inventory-dates", "challenge-2-deactivate-order" etc.). Your code should be free of basic linting errors and shouldn't have any unused imports. **If you are doing any formatting, it should happen on a different commit AFTER you commited your answer for the challenge.** Do not add any other packages to this project to complete the work. You will be expected to write basic tests so we can validate your code is functioning with the correct inputs and outputs. Once you complete each challenge you will make a PR to your repository on your github for the branch/challenge you completed.
 
@@ -52,3 +53,6 @@ Create an endpoint that lists all the orders associated with a particular tag.
 Create a file "challenge_8_explanation.md" in the top level folder of this project. Pretend you are working with a junior developer. They are stuck and you are going to explain how they would solve the problem they are working on. They should be able to walk away from your explanation with functional code. Here is what they are trying to do:
 - Add an item to Inventory through the API
 - Their metadata should include these fields (year, actors, imdb_rating, rotten_tomatoes_rating, film_locations)
+=======
+# interview_backend_django_mid
+>>>>>>> af9086d32e69b2cd6ff491f1683d163fd1e8a776
