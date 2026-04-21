@@ -37,9 +37,31 @@ class InventoryListCreateView(APIView):
         return Response(serializer.data, status=201)
 
     def get(self, request: Request, *args, **kwargs) -> Response:
-        serializer = self.serializer_class(self.get_queryset(), many=True)
+        queryset = self.get_queryset()
 
-        return Response(serializer.data, status=200)
+        # Filter by date
+        date = request.query_params.get("date")
+        if date:
+            queryset = queryset.filter(created_at__gt=date)
+
+        # Pagination
+        try:
+            limit = int(request.query_params.get("limit", 3))
+            offset = int(request.query_params.get("offset", 0))
+        except ValueError:
+            return Response({"error": "Invalid pagination parameters"}, status=400)
+
+        total_count = queryset.count()
+        queryset = queryset[offset: offset + limit]
+
+        serializer = self.serializer_class(queryset, many=True)
+
+        return Response({
+            "count": total_count,
+            "limit": limit,
+            "offset": offset,
+            "results": serializer.data
+        }, status=200)
 
     def get_queryset(self):
         return self.queryset.all()
